@@ -4,199 +4,148 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c443b">
   <title>Prof&amp;Work</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f2f3f1;
-      --ink: #1d2422;
-      --soft: #5d6663;
-      --glaze: #24594f;
-      --glaze-d: #1b453d;
-      --grout: #cfd4d1;
-      --brass: #b5874a;
+      --ink: #16201d;
+      --soft: #5b6662;
+      --line: #e2e6e4;
+      --bg: #f5f6f4;
+      --green: #1c443b;
+      --green-2: #24584c;
       --wa: #1f8f55;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 500 17px/1.6 Manrope, system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
-    h1, h2, h3 { font-family: Unbounded, Manrope, sans-serif; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
-    h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
-    h3 { font-size: 18px; line-height: 1.3; font-weight: 500; }
-    p { margin: 0; }
-    :focus-visible { outline: 2px solid var(--glaze); outline-offset: 3px; }
+    body { margin: 0; color: var(--ink); background: #fff; font: 400 16px/1.55 Onest, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+    h3 { font-size: 17px; line-height: 1.3; font-weight: 700; }
+    .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+    :focus-visible { outline: 2px solid var(--wa); outline-offset: 3px; }
 
-    header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(242, 243, 241, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--grout);
-    }
-    .bar { display: flex; align-items: center; gap: 24px; height: 68px; }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 19px Unbounded, sans-serif; }
-    .logo i { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 26px; height: 26px; background: var(--grout); padding: 2px; border-radius: 4px; }
-    .logo i b { background: var(--glaze); border-radius: 1px; }
-    .logo i b:nth-child(2), .logo i b:nth-child(3) { background: #fff; }
-    nav { display: flex; gap: 22px; margin-left: auto; }
-    nav a { text-decoration: none; color: var(--soft); font-size: 15px; }
-    nav a:hover { color: var(--ink); }
-    .langs { display: flex; border: 1px solid var(--grout); border-radius: 8px; overflow: hidden; }
-    .langs button {
-      font: 700 12px Manrope, sans-serif; border: 0; background: transparent; color: var(--soft);
-      padding: 7px 9px; cursor: pointer;
-    }
-    .langs button + button { border-left: 1px solid var(--grout); }
-    .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 15px 24px; border-radius: 10px; text-decoration: none;
-      font: 700 16px Manrope, sans-serif; transition: background 0.2s, border-color 0.2s;
-    }
+    header { position: sticky; top: 0; z-index: 10; background: var(--green); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .bar { display: flex; align-items: center; gap: 28px; height: 64px; }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
+    nav a { opacity: 0.75; }
+    nav a:hover { opacity: 1; }
+    .langs { display: flex; gap: 2px; }
+    .langs button { font: 700 12px Onest, sans-serif; color: #fff; background: transparent; border: 0; border-radius: 6px; padding: 6px 8px; cursor: pointer; opacity: 0.6; }
+    .langs button[aria-pressed="true"] { opacity: 1; background: rgba(255, 255, 255, 0.14); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 10px; font: 700 16px Onest, sans-serif; white-space: nowrap; transition: background 0.15s; }
     .btn svg { width: 20px; height: 20px; flex: none; }
-    .btn.wa { background: var(--wa); color: #fff; }
-    .btn.wa:hover { background: #197a48; }
-    .btn.call { border: 1.5px solid var(--ink); }
-    .btn.call:hover { background: #fff; }
-    .bar .btn { padding: 10px 16px; font-size: 14px; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: #1a7b49; }
+    .btn-line { border: 1.5px solid currentColor; }
+    .bar .btn { height: 40px; padding: 0 16px; font-size: 14px; }
 
-    .hero { padding: 44px 0 72px; }
-    .hero h1 { line-height: 1.02; margin-bottom: 36px; white-space: nowrap; }
+    .hero { background: var(--green); color: #fff; padding: 48px 0 0; }
+    .hero h1 { font-weight: 800; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; margin-bottom: 28px; }
     .hero h1 span { display: block; width: max-content; }
-    .hero h1 span + span { color: var(--glaze); }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: start; }
-    .lead { font-size: 19px; max-width: 34ch; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 32px; }
-    .facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--grout); border: 2px solid var(--grout); border-radius: 10px; overflow: hidden; }
-    .facts li { background: var(--bg); padding: 14px 16px; font-size: 14px; line-height: 1.4; }
-    .facts li span { display: block; }
-    .facts li strong { display: block; font: 700 13px Unbounded, sans-serif; color: var(--glaze); margin-bottom: 4px; }
+    .hero h1 span + span { color: #9fd3c0; }
+    .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 40px; }
+    .lead { font-size: 19px; line-height: 1.5; max-width: 30em; color: #d9e8e3; }
+    .hero .ctas { display: flex; gap: 12px; flex: none; }
+    .hero .btn-wa { background: #fff; color: var(--green); }
+    .hero .btn-wa:hover { background: #e6f1ed; }
+    .hero .btn-line:hover { background: var(--green-2); }
+    .facts { list-style: none; margin: 0; padding: 18px 0 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 15px; color: #d9e8e3; }
+    .facts li { display: flex; gap: 10px; align-items: flex-start; }
+    .facts svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: #9fd3c0; }
 
-    .scene { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid var(--grout); aspect-ratio: 3 / 2; background: #ddd; user-select: none; }
-    .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .scene .before { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
-    .scene .line { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
-    .scene .knob {
-      position: absolute; top: 50%; left: var(--x, 50%); width: 44px; height: 44px; margin: -22px 0 0 -22px;
-      border-radius: 50%; background: #fff; display: grid; place-items: center; pointer-events: none;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-    }
-    .scene .tag { position: absolute; bottom: 12px; padding: 4px 10px; border-radius: 6px; font: 700 12px Manrope, sans-serif; background: rgba(29, 36, 34, 0.72); color: #fff; pointer-events: none; }
-    .scene .tag.l { left: 12px; }
-    .scene .tag.r { right: 12px; }
-    .scene input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-    .hint { font-size: 13px; color: var(--soft); margin-top: 10px; }
+    section { padding: 72px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+    .head p { color: var(--soft); margin-top: 12px; max-width: 22em; }
+    .srv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    .srv div { padding: 18px 0 20px; border-top: 1px solid var(--line); }
+    .srv p { color: var(--soft); font-size: 15px; margin-top: 4px; }
 
-    section { padding: 88px 0; }
-    .head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 44px; }
-    .head p { color: var(--soft); max-width: 46ch; }
+    .how { background: var(--bg); }
+    .steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: s; }
+    .steps li { counter-increment: s; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+    .steps p { color: var(--soft); font-size: 15px; margin-top: 4px; }
 
-    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--grout); border: 2px solid var(--grout); border-radius: 14px; overflow: hidden; }
-    .tile { background: #fff; padding: 30px 28px 34px; transition: background 0.2s; }
-    .tile:hover { background: #fafbfa; }
-    .tile svg { width: 40px; height: 40px; color: var(--glaze); margin-bottom: 22px; }
-    .tile h3 { margin-bottom: 10px; }
-    .tile p { color: var(--soft); font-size: 15px; }
+    .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .works a { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; font-size: 15px; line-height: 1.3; transition: border-color 0.15s; }
+    .works a:hover { border-color: var(--green); }
+    .works span { display: flex; align-items: center; }
+    .works i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg); flex: none; }
+    .works i svg { width: 12px; height: 12px; margin-left: 2px; }
+    .more { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-    .steps-sec { background: var(--ink); color: #e9ecea; }
-    .steps-sec .head p { color: #a9b2ae; }
-    .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; counter-reset: s; }
-    .steps li { counter-increment: s; border-top: 2px solid #3a4441; padding-top: 18px; }
-    .steps li::before { content: counter(s); display: block; font: 700 34px Unbounded, sans-serif; color: var(--brass); margin-bottom: 14px; }
-    .steps h3 { color: #fff; margin-bottom: 8px; }
-    .steps p { color: #a9b2ae; font-size: 15px; }
+    .contact { background: var(--green); color: #fff; }
+    .contact p { color: #d9e8e3; margin: 14px 0 26px; max-width: 32em; }
+    .contact .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact .btn-wa { background: #fff; color: var(--green); }
+    .contact .btn-wa:hover { background: #e6f1ed; }
+    .contact .btn-line:hover { background: var(--green-2); }
+    .info { list-style: none; margin: 0; padding: 0; align-self: end; }
+    .info li { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .info li:first-child { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .info svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: #9fd3c0; }
+    .info a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .stars { color: #f2c66d; }
+    .contact .grid2 { grid-template-columns: 1.3fr 1fr; }
 
-    .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .work { text-decoration: none; display: block; }
-    .work .pic { aspect-ratio: 3 / 4; border-radius: 12px; position: relative; overflow: hidden; border: 2px solid var(--grout); transition: border-color 0.2s; }
-    .work:hover .pic { border-color: var(--glaze); }
-    .work .pic span {
-      position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; padding: 8px 12px; border-radius: 8px; font: 700 13px Manrope, sans-serif;
-    }
-    .work .pic span svg { width: 12px; height: 12px; }
-    .work h3 { font-size: 15px; margin-top: 14px; }
-    .p1 { background: repeating-linear-gradient(0deg, transparent 0 58px, #c9cdc9 58px 60px), repeating-linear-gradient(90deg, #e9ebe8 0 118px, #c9cdc9 118px 120px); }
-    .p2 { background: repeating-linear-gradient(0deg, transparent 0 28px, #1e4a42 28px 30px), repeating-linear-gradient(90deg, #2c6a5f 0 28px, #1e4a42 28px 30px); }
-    .p3 { background: repeating-linear-gradient(90deg, #c9a27a 0 22px, #b89067 22px 24px, #d2ad86 24px 46px, #b89067 46px 48px); }
-    .p4 { background: repeating-linear-gradient(0deg, transparent 0 38px, #8d8a85 38px 40px), repeating-linear-gradient(90deg, #a6a29c 0 78px, #8d8a85 78px 80px); }
-    .more { display: inline-block; margin-top: 28px; color: var(--glaze); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    .more:hover { color: var(--glaze-d); }
+    footer { padding: 20px 0; font-size: 13px; color: var(--soft); }
+    footer .wrap { display: flex; justify-content: space-between; }
+    .dock { display: none; }
 
-    .langband { padding: 0 0 88px; }
-    .langband .in { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; border: 2px solid var(--grout); border-radius: 14px; padding: 32px 36px; background: #fff; }
-    .flags { display: flex; gap: 8px; }
-    .flags b { font: 700 14px Unbounded, sans-serif; border: 1.5px solid var(--grout); border-radius: 8px; padding: 10px 12px; }
-    .langband h3 { font-size: 20px; margin-bottom: 6px; }
-    .langband p { color: var(--soft); }
-
-    .contact { background: var(--glaze); color: #fff; }
-    .contact .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
-    .contact h2 { margin-bottom: 18px; }
-    .contact .grid > div > p { color: #cfe2dd; max-width: 44ch; margin-bottom: 30px; }
-    .contact .btn.call { border-color: #fff; }
-    .contact .btn.call:hover { background: var(--glaze-d); }
-    .contact .btn.wa { background: #fff; color: var(--glaze-d); }
-    .contact .btn.wa:hover { background: #e7f0ed; }
-    .info { list-style: none; padding: 0; margin: 0; border-top: 1px solid #4b7d73; }
-    .info li { padding: 16px 0; border-bottom: 1px solid #4b7d73; display: flex; gap: 14px; align-items: baseline; }
-    .info svg { width: 18px; height: 18px; flex: none; position: relative; top: 3px; color: #9fc7bd; }
-    .info a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .stars { color: #f0c46c; letter-spacing: 2px; }
-
-    footer { padding: 26px 0 30px; font-size: 13px; color: var(--soft); }
-    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-    .mobile-cta { display: none; }
-
-    @media (max-width: 980px) {
+    @media (max-width: 900px) {
       nav { display: none; }
-      .hero-grid, .head, .contact .grid { grid-template-columns: 1fr; gap: 28px; }
-      .lead { max-width: none; }
-      .tiles { grid-template-columns: 1fr 1fr; }
+      .langs { margin-left: auto; }
+      .hero-row { flex-direction: column; align-items: stretch; gap: 24px; }
+      .grid2, .contact .grid2 { grid-template-columns: 1fr; gap: 24px; }
+      .facts { grid-template-columns: 1fr 1fr; }
       .steps { grid-template-columns: 1fr 1fr; }
       .works { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 640px) {
-      body { font-size: 16px; padding-bottom: 76px; }
-      .bar { gap: 12px; height: 60px; }
+    @media (max-width: 600px) {
+      body { padding-bottom: 72px; }
+      .wrap { width: calc(100% - 32px); }
+      .bar { height: 56px; gap: 12px; }
       .bar .btn { display: none; }
-      .langs { margin-left: auto; }
-      .hero { padding: 28px 0 56px; }
-      .hero h1 { margin-bottom: 24px; }
-      section { padding: 64px 0; }
-      .tiles, .steps { grid-template-columns: 1fr; }
-      .tile { padding: 24px 22px 26px; }
-      .facts li { padding: 12px; font-size: 13px; }
-      .cta-row .btn { flex: 1 1 100%; }
-      .langband .in { grid-template-columns: 1fr; gap: 18px; padding: 24px; }
-      .langband { padding-bottom: 64px; }
-      .mobile-cta {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-        background: rgba(242, 243, 241, 0.96); border-top: 1px solid var(--grout);
-      }
-      .mobile-cta .btn { padding: 13px 10px; font-size: 15px; }
+      .hero { padding-top: 28px; }
+      .hero h1 { margin-bottom: 18px; }
+      .lead { font-size: 16.5px; }
+      .hero-row { padding-bottom: 24px; }
+      .hero .ctas { display: none; }
+      .contact .ctas .btn { flex: 1 1 100%; }
+      .facts { font-size: 14px; gap: 12px 14px; padding: 16px 0 20px; }
+      section { padding: 48px 0; }
+      .srv { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+      .srv div { padding: 14px 0 16px; }
+      h3 { font-size: 15.5px; }
+      .srv p, .steps p { font-size: 13.5px; }
+      .steps { gap: 20px 16px; margin-top: 24px; }
+      .works { gap: 8px; margin-top: 20px; }
+      .works a { padding: 12px; gap: 10px; font-size: 14px; }
+      .works i { width: 30px; height: 30px; }
+      .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
+      .dock .btn { height: 48px; font-size: 15px; padding: 0 10px; }
+      .dock .btn-line { color: var(--green); }
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1l9 5-9 5Z"/></symbol>
+  </svg>
+
   <header>
     <div class="wrap bar">
-      <a class="logo" href="#top"><i><b></b><b></b><b></b><b></b></i>Prof&amp;Work</a>
+      <a class="logo" href="#top">Prof&amp;Work</a>
       <nav>
         <a href="#services" data-t="nav_srv"></a>
         <a href="#works" data-t="nav_work"></a>
@@ -208,7 +157,7 @@
         <button data-l="2">RU</button>
         <button data-l="3">EN</button>
       </div>
-      <a class="btn wa js-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span>WhatsApp</span></a>
+      <a class="btn btn-wa js-wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
   </header>
 
@@ -216,160 +165,47 @@
     <div class="hero">
       <div class="wrap">
         <h1 id="h1"><span data-t="h1a"></span><span data-t="h1b"></span></h1>
-        <div class="hero-grid">
-          <div>
-            <p class="lead" data-t="lead"></p>
-            <div class="cta-row">
-              <a class="btn wa js-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-i"/></svg><span data-t="wa"></span></a>
-              <a class="btn call" href="tel:+48788607721"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span data-t="call"></span></a>
-            </div>
-            <ul class="facts">
-              <li><strong>0 zł</strong><span data-t="f1"></span></li>
-              <li><strong>100%</strong><span data-t="f2"></span></li>
-              <li><strong><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></strong><span data-t="f3"></span></li>
-              <li><strong>7/7</strong><span data-t="f4"></span></li>
-            </ul>
-          </div>
-          <div>
-            <div class="scene" id="scene">
-              <svg viewBox="0 0 600 400" aria-hidden="true">
-                <defs>
-                  <pattern id="wt" width="60" height="120" patternUnits="userSpaceOnUse">
-                    <rect width="60" height="120" fill="#e6e4df"/>
-                    <path d="M0 .5H60M.5 0V120" stroke="#cfccc5" stroke-width="1.2"/>
-                  </pattern>
-                  <pattern id="ft" width="60" height="30" patternUnits="userSpaceOnUse">
-                    <rect width="60" height="30" fill="#7d7a74"/>
-                    <path d="M0 .5H60M.5 0V30" stroke="#67645f" stroke-width="1.2"/>
-                  </pattern>
-                  <pattern id="gt" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <rect width="16" height="16" fill="#2c6a5f"/>
-                    <path d="M0 .5H16M.5 0V16" stroke="#1e4a42"/>
-                  </pattern>
-                  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-                    <stop offset="0" stop-color="#fff6df" stop-opacity="0.9"/>
-                    <stop offset="1" stop-color="#fff6df" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-                <rect width="600" height="320" fill="url(#wt)"/>
-                <rect x="380" y="0" width="220" height="320" fill="url(#gt)"/>
-                <rect y="320" width="600" height="80" fill="url(#ft)"/>
-                <rect x="380" y="0" width="4" height="320" fill="#b5874a"/>
-                <rect x="392" y="40" width="200" height="280" fill="#cfe3df" opacity="0.25"/>
-                <path d="M392 40V320" stroke="#9fb8b2" stroke-width="2"/>
-                <path d="M490 40v30m-22 0h44" stroke="#b5874a" stroke-width="5" stroke-linecap="round"/>
-                <path d="M480 70h20l-4 8h-12Z" fill="#b5874a"/>
-                <rect x="410" y="316" width="160" height="4" fill="#b5874a"/>
-                <rect x="440" y="150" width="90" height="34" rx="3" fill="#1e4a42"/>
-                <rect x="452" y="160" width="16" height="22" rx="2" fill="#e6e4df"/>
-                <rect x="474" y="156" width="14" height="26" rx="2" fill="#b5874a"/>
-                <circle cx="190" cy="105" r="88" fill="url(#glow)"/>
-                <circle cx="190" cy="105" r="58" fill="#cfd9db" stroke="#b5874a" stroke-width="5"/>
-                <circle cx="176" cy="90" r="18" fill="#e5ecee"/>
-                <rect x="100" y="196" width="180" height="62" rx="4" fill="#8a6440"/>
-                <path d="M100 227h180" stroke="#6f4f31" stroke-width="2"/>
-                <rect x="186" y="212" width="8" height="2" fill="#d6b88e"/>
-                <rect x="186" y="241" width="8" height="2" fill="#d6b88e"/>
-                <rect x="140" y="186" width="100" height="10" rx="3" fill="#f4f3f0"/>
-                <path d="M190 186v-18h12" stroke="#b5874a" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <rect x="296" y="228" width="58" height="44" rx="16" fill="#f7f7f5" stroke="#d9d7d2"/>
-                <rect x="300" y="192" width="50" height="36" rx="4" fill="#f7f7f5" stroke="#d9d7d2"/>
-                <rect x="318" y="202" width="14" height="8" rx="2" fill="#d9d7d2"/>
-                <path d="M54 320c0-30 10-48 22-52 12 4 22 22 22 52Z" fill="#e9e7e2" stroke="#cfccc5"/>
-                <path d="M76 268c-10-30-28-38-36-58m36 58c4-28 18-40 22-66m-22 66c-2-24-12-46-6-72" stroke="#3f7a5a" stroke-width="4" fill="none" stroke-linecap="round"/>
-              </svg>
-              <svg viewBox="0 0 600 400" class="before" aria-hidden="true">
-                <defs>
-                  <pattern id="cc" width="80" height="80" patternUnits="userSpaceOnUse">
-                    <rect width="80" height="80" fill="#a39e97"/>
-                    <circle cx="14" cy="20" r="2" fill="#8f8a83"/>
-                    <circle cx="52" cy="44" r="3" fill="#958f88"/>
-                    <circle cx="30" cy="66" r="1.6" fill="#8b867f"/>
-                    <circle cx="66" cy="12" r="1.4" fill="#b0aba4"/>
-                  </pattern>
-                </defs>
-                <rect width="600" height="320" fill="url(#cc)"/>
-                <rect y="320" width="600" height="80" fill="#8c8780"/>
-                <path d="M0 320H600" stroke="#77726b" stroke-width="3"/>
-                <path d="M120 0v150M120 150h60" stroke="#77726b" stroke-width="10" opacity="0.5"/>
-                <path d="M300 320v-120m14 120v-140" stroke="#c9c6c0" stroke-width="8" stroke-linecap="round"/>
-                <circle cx="300" cy="200" r="6" fill="#d5a24a"/>
-                <circle cx="314" cy="180" r="6" fill="#3b7bd1"/>
-                <path d="M470 320v-60" stroke="#7a756e" stroke-width="18"/>
-                <path d="M180 0v60" stroke="#333" stroke-width="2"/>
-                <circle cx="180" cy="72" r="12" fill="#fff4cf"/>
-                <path d="M30 140c20 6 40-4 56 4M520 60c14 10 30 4 44 12" stroke="#8a857e" stroke-width="2" fill="none"/>
-                <path d="M226 240q6-10 12 0q6 10 12 0q6-10 12 0" stroke="#e0c64e" stroke-width="3" fill="none"/>
-                <path d="M226 160v80" stroke="#e0c64e" stroke-width="3"/>
-                <path d="M392 330l14 58h44l14-58Z" fill="#c9c2b5"/>
-                <ellipse cx="428" cy="330" rx="36" ry="7" fill="#b5ad9f"/>
-                <rect x="60" y="290" width="70" height="30" fill="#bdb6aa"/>
-                <rect x="72" y="270" width="70" height="20" fill="#c9c2b5"/>
-              </svg>
-              <div class="line"></div>
-              <div class="knob"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1d2422" stroke-width="2.2" stroke-linecap="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></div>
-              <span class="tag l" data-t="before"></span>
-              <span class="tag r" data-t="after"></span>
-              <input type="range" min="0" max="100" value="50" id="slide" aria-label="Before / After">
-            </div>
-            <p class="hint" data-t="drag"></p>
+        <div class="hero-row">
+          <p class="lead" data-t="lead"></p>
+          <div class="ctas">
+            <a class="btn btn-wa js-wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-t="wa"></span></a>
+            <a class="btn btn-line" href="tel:+48788607721"><svg><use href="#i-tel"/></svg><span data-t="call"></span></a>
           </div>
         </div>
+        <ul class="facts">
+          <li><svg><use href="#i-ok"/></svg><span data-t="f1"></span></li>
+          <li><svg><use href="#i-ok"/></svg><span data-t="f2"></span></li>
+          <li><svg><use href="#i-ok"/></svg><span data-t="f3"></span></li>
+          <li><svg><use href="#i-ok"/></svg><span data-t="f4"></span></li>
+        </ul>
       </div>
     </div>
 
     <section id="services">
-      <div class="wrap">
+      <div class="wrap grid2">
         <div class="head">
           <h2 data-t="srv_h"></h2>
           <p data-t="srv_sub"></p>
         </div>
-        <div class="tiles">
-          <div class="tile">
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22h28v4a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8v-4ZM10 22V9a4 4 0 0 1 8 0M12 34l-2 4m20-4 2 4"/></svg>
-            <h3 data-t="s1h"></h3>
-            <p data-t="s1p"></p>
-          </div>
-          <div class="tile">
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 20 6l16 12M8 15v20h24V15"/><path d="M17 35V25h6v10"/></svg>
-            <h3 data-t="s2h"></h3>
-            <p data-t="s2p"></p>
-          </div>
-          <div class="tile">
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="20" width="30" height="15"/><path d="M5 26h30M20 20v15M12 6h16v8H12z"/></svg>
-            <h3 data-t="s3h"></h3>
-            <p data-t="s3p"></p>
-          </div>
-          <div class="tile">
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 35h8v-8h8v-8h8v-8h8"/><path d="M6 29V20m8 7V12m8 7V6"/></svg>
-            <h3 data-t="s4h"></h3>
-            <p data-t="s4p"></p>
-          </div>
-          <div class="tile">
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h14v14H4zM22 4h14v14H22zM4 22h14v14H4zM22 22h14v14H22z"/></svg>
-            <h3 data-t="s5h"></h3>
-            <p data-t="s5p"></p>
-          </div>
-          <div class="tile">
-            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4 10 22h10l-2 14 12-18H20l2-14Z"/></svg>
-            <h3 data-t="s6h"></h3>
-            <p data-t="s6p"></p>
-          </div>
+        <div class="srv">
+          <div><h3 data-t="s1h"></h3><p data-t="s1p"></p></div>
+          <div><h3 data-t="s2h"></h3><p data-t="s2p"></p></div>
+          <div><h3 data-t="s3h"></h3><p data-t="s3p"></p></div>
+          <div><h3 data-t="s4h"></h3><p data-t="s4p"></p></div>
+          <div><h3 data-t="s5h"></h3><p data-t="s5p"></p></div>
+          <div><h3 data-t="s6h"></h3><p data-t="s6p"></p></div>
         </div>
       </div>
     </section>
 
-    <section class="steps-sec">
+    <section class="how">
       <div class="wrap">
-        <div class="head">
-          <h2 data-t="how_h"></h2>
-        </div>
+        <h2 data-t="how_h"></h2>
         <ol class="steps">
           <li><h3 data-t="p1h"></h3><p data-t="p1p"></p></li>
           <li><h3 data-t="p2h"></h3><p data-t="p2p"></p></li>
           <li><h3 data-t="p3h"></h3><p data-t="p3p"></p></li>
           <li><h3 data-t="p4h"></h3><p data-t="p4p"></p></li>
-          <li><h3 data-t="p5h"></h3><p data-t="p5p"></p></li>
         </ol>
       </div>
     </section>
@@ -381,41 +217,29 @@
           <p data-t="work_sub"></p>
         </div>
         <div class="works">
-          <a class="work" href="https://www.tiktok.com/@volodumur.pv/video/7618170273719782689" target="_blank" rel="noopener"><div class="pic p1"><span><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5Z"/></svg><b data-t="play"></b></span></div><h3 data-t="v1"></h3></a>
-          <a class="work" href="https://www.tiktok.com/@volodumur.pv/video/7630784219190414614" target="_blank" rel="noopener"><div class="pic p2"><span><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5Z"/></svg><b data-t="play"></b></span></div><h3 data-t="v2"></h3></a>
-          <a class="work" href="https://www.tiktok.com/@volodumur.pv/video/7602655433555332374" target="_blank" rel="noopener"><div class="pic p3"><span><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5Z"/></svg><b data-t="play"></b></span></div><h3 data-t="v3"></h3></a>
-          <a class="work" href="https://www.tiktok.com/@volodumur.pv/video/7628577308437204257" target="_blank" rel="noopener"><div class="pic p4"><span><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5Z"/></svg><b data-t="play"></b></span></div><h3 data-t="v4"></h3></a>
+          <a href="https://www.tiktok.com/@volodumur.pv/video/7618170273719782689" target="_blank" rel="noopener"><i><svg><use href="#i-play"/></svg></i><span data-t="v1"></span></a>
+          <a href="https://www.tiktok.com/@volodumur.pv/video/7630784219190414614" target="_blank" rel="noopener"><i><svg><use href="#i-play"/></svg></i><span data-t="v2"></span></a>
+          <a href="https://www.tiktok.com/@volodumur.pv/video/7602655433555332374" target="_blank" rel="noopener"><i><svg><use href="#i-play"/></svg></i><span data-t="v3"></span></a>
+          <a href="https://www.tiktok.com/@volodumur.pv/video/7628577308437204257" target="_blank" rel="noopener"><i><svg><use href="#i-play"/></svg></i><span data-t="v4"></span></a>
         </div>
         <a class="more" href="https://www.tiktok.com/@volodumur.pv" target="_blank" rel="noopener" data-t="more"></a>
       </div>
     </section>
 
-    <div class="langband">
-      <div class="wrap">
-        <div class="in">
-          <div class="flags"><b>PL</b><b>UA</b><b>RU</b></div>
-          <div>
-            <h3 data-t="lang_h"></h3>
-            <p data-t="lang_p"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <section class="contact" id="contact">
-      <div class="wrap grid">
+      <div class="wrap grid2">
         <div>
           <h2 data-t="cta_h"></h2>
           <p data-t="cta_p"></p>
-          <div class="cta-row">
-            <a class="btn wa js-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-i"/></svg><span data-t="wa"></span></a>
-            <a class="btn call" href="tel:+48788607721"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>+48 788 607 721</a>
+          <div class="ctas">
+            <a class="btn btn-wa js-wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-t="wa"></span></a>
+            <a class="btn btn-line" href="tel:+48788607721"><svg><use href="#i-tel"/></svg>+48 788 607 721</a>
           </div>
         </div>
         <ul class="info">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-t="area"></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg><a href="https://maps.google.com/maps?cid=15644653334357897682" target="_blank" rel="noopener" data-t="addr"></a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="f4"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><a href="https://maps.google.com/maps?cid=15644653334357897682" target="_blank" rel="noopener" data-t="addr"></a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/></svg><span data-t="area"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="hours"></span></li>
           <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg><a href="https://maps.google.com/maps?cid=15644653334357897682" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <span data-t="google"></span></a></li>
         </ul>
       </div>
@@ -429,65 +253,61 @@
     </div>
   </footer>
 
-  <div class="mobile-cta">
-    <a class="btn wa js-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-i"/></svg>WhatsApp</a>
-    <a class="btn call" href="tel:+48788607721"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span data-t="call"></span></a>
+  <div class="dock">
+    <a class="btn btn-wa js-wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    <a class="btn btn-line" href="tel:+48788607721"><svg><use href="#i-tel"/></svg><span data-t="call"></span></a>
   </div>
 
-  <svg width="0" height="0" style="position:absolute"><symbol id="wa-i" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol></svg>
-
   <script>
-    const T = {"title":["Prof&Work: remonty pod klucz w Warszawie","Prof&Work: ремонт під ключ у Варшаві","Prof&Work: ремонт под ключ в Варшаве","Prof&Work: turn-key renovation in Warsaw"],"nav_srv":["Usługi","Послуги","Услуги","Services"],"nav_work":["Realizacje","Роботи","Работы","Projects"],"nav_contact":["Kontakt","Контакт","Контакт","Contact"],"h1a":["Remonty pod klucz","Ремонт під ключ","Ремонт под ключ","Turn-key renovation"],"h1b":["w Warszawie","у Варшаві","в Варшаве","in Warsaw"],"lead":["Od stanu deweloperskiego do klucza w drzwiach. Łazienki, kuchnie i całe mieszkania, z projektem, zakupem materiałów i nadzorem.","Від стану забудовника до ключа в дверях. Ванні, кухні й цілі квартири, з проєктом, закупівлею матеріалів і наглядом.","От состояния застройщика до ключа в двери. Ванные, кухни и целые квартиры, с проектом, закупкой материалов и надзором.","From developer state to keys in your hand. Bathrooms, kitchens and whole apartments, with design, material purchasing and supervision."],"wa":["Napisz na WhatsApp","Написати у WhatsApp","Написать в WhatsApp","Message on WhatsApp"],"call":["Zadzwoń","Подзвонити","Позвонить","Call us"],"drag":["Przesuń, żeby zobaczyć efekt","Потягніть, щоб побачити результат","Потяните, чтобы увидеть результат","Drag to see the result"],"before":["Przed","До","До","Before"],"after":["Po","Після","После","After"],"f1":["Wycena na miejscu bez opłat","Оцінка на місці безкоштовно","Оценка на месте бесплатно","Free on-site estimate"],"f2":["Cena bez ukrytych kosztów","Ціна без прихованих витрат","Цена без скрытых расходов","No hidden costs"],"f3":["Gwarancja na wykonane prace","Гарантія на виконані роботи","Гарантия на выполненные работы","Warranty on all work"],"f4":["Pn-Sb 8-21, Nd 9-21","Пн-Сб 8-21, Нд 9-21","Пн-Сб 8-21, Вс 9-21","Mon-Sat 8-21, Sun 9-21"],"srv_h":["Co robimy","Що ми робимо","Что мы делаем","What we do"],"srv_sub":["Jedna ekipa od pierwszej bruzdy do ostatniej listwy. Nie musisz szukać osobno hydraulika, elektryka i glazurnika.","Одна бригада від першої штроби до останнього плінтуса. Не треба шукати окремо сантехніка, електрика й плиточника.","Одна бригада от первой штробы до последнего плинтуса. Не нужно искать отдельно сантехника, электрика и плиточника.","One crew from the first wall chase to the last skirting board. No need to hire a plumber, electrician and tiler separately."],"s1h":["Łazienki pod klucz","Ванні під ключ","Ванные под ключ","Turn-key bathrooms"],"s1p":["Rynek wtórny i nowe budownictwo. Odpływ prysznicowy z płytek, duże formaty 60x60 i 120x60, zabudowy stelaży, hydroizolacja.","Вторинний ринок і новобудови. Душовий трап з плитки, великі формати 60x60 і 120x60, інсталяції, гідроізоляція.","Вторичка и новостройки. Душевой трап из плитки, большие форматы 60x60 и 120x60, инсталляции, гидроизоляция.","Old and new buildings. Tiled shower drains, large 60x60 and 120x60 formats, wall-hung frames, waterproofing."],"s2h":["Mieszkania od dewelopera","Квартири від забудовника","Квартиры от застройщика","New-build apartments"],"s2p":["Projekt, zakup i logistyka materiałów, wszystkie prace i nadzór. Wprowadzasz się do gotowego mieszkania.","Проєкт, закупівля й логістика матеріалів, усі роботи й нагляд. Ви заїжджаєте в готову квартиру.","Проект, закупка и логистика материалов, все работы и надзор. Вы заезжаете в готовую квартиру.","Design, buying and delivering materials, all works and supervision. You move into a finished home."],"s3h":["Kuchnie i korytarze","Кухні й коридори","Кухни и коридоры","Kitchens and hallways"],"s3p":["Płytki nad blatem, podłogi, gładzie, oświetlenie i gniazda tam, gdzie są potrzebne.","Плитка над стільницею, підлога, шпаклівка, світло й розетки там, де вони потрібні.","Плитка над столешницей, полы, шпаклёвка, свет и розетки там, где они нужны.","Backsplash tiles, floors, smooth walls, lights and sockets exactly where you need them."],"s4h":["Klatki schodowe","Сходові клітки","Лестничные клетки","Staircases"],"s4p":["Dla wspólnot i zarządców: płytki, szpachlowanie i malowanie, wymiana drzwi, malowanie balustrad.","Для спільнот і управителів: плитка, шпаклювання й фарбування, заміна дверей, фарбування поручнів.","Для сообществ и управляющих: плитка, шпаклёвка и покраска, замена дверей, покраска перил.","For housing associations: tiling, plastering and painting, door replacement, railing painting."],"s5h":["Podłogi i ściany","Підлога й стіни","Полы и стены","Floors and walls"],"s5p":["Parkiet, panele, płytki, gładzie, malowanie, ścianki i sufity z płyt G-K.","Паркет, ламінат, плитка, шпаклівка, фарбування, перегородки й стелі з гіпсокартону.","Паркет, ламинат, плитка, шпаклёвка, покраска, перегородки и потолки из гипсокартона.","Parquet, laminate, tiles, smooth walls, painting, drywall partitions and ceilings."],"s6h":["Elektryka i hydraulika","Електрика й сантехніка","Электрика и сантехника","Electrics and plumbing"],"s6p":["Nowe punkty, rozdzielnice, instalacje wodne i kanalizacyjne, biały montaż.","Нові точки, щитки, водопровід і каналізація, монтаж сантехніки.","Новые точки, щитки, водопровод и канализация, монтаж сантехники.","New outlets, fuse boxes, water and drain lines, fixture installation."],"how_h":["Jak pracujemy","Як ми працюємо","Как мы работаем","How we work"],"p1h":["Wiadomość","Повідомлення","Сообщение","Message"],"p1p":["Wysyłasz zdjęcia i metraż na WhatsApp albo dzwonisz.","Надсилаєте фото й метраж у WhatsApp або дзвоните.","Присылаете фото и метраж в WhatsApp или звоните.","Send photos and the floor area on WhatsApp, or call."],"p2h":["Oględziny","Огляд","Осмотр","Visit"],"p2p":["Przyjeżdżamy, mierzymy i liczymy wycenę na miejscu, bez opłat.","Приїжджаємо, міряємо й рахуємо кошторис на місці, безкоштовно.","Приезжаем, меряем и считаем смету на месте, бесплатно.","We come over, measure and price the job on site, free of charge."],"p3h":["Projekt i materiały","Проєкт і матеріали","Проект и материалы","Design and materials"],"p3p":["Ustalamy układ i wybieramy materiały, zakupy i dowóz bierzemy na siebie.","Узгоджуємо планування й обираємо матеріали, закупівлю й доставку беремо на себе.","Согласуем планировку и выбираем материалы, закупку и доставку берём на себя.","We agree on the layout, choose materials and handle buying and delivery."],"p4h":["Prace","Роботи","Работы","Works"],"p4p":["Robimy wszystko jedną ekipą i pokazujemy postęp na zdjęciach.","Робимо все однією бригадою й показуємо прогрес на фото.","Делаем всё одной бригадой и показываем прогресс на фото.","One crew does everything and you see progress in photos."],"p5h":["Odbiór","Здача","Сдача","Handover"],"p5p":["Sprawdzamy razem każdy detal. Na prace dajemy gwarancję.","Разом перевіряємо кожну деталь. На роботи даємо гарантію.","Вместе проверяем каждую деталь. На работы даём гарантию.","We check every detail together. All work comes with a warranty."],"work_h":["Przed i po","До і після","До и после","Before and after"],"work_sub":["Nasze realizacje z TikToka. Kliknij, żeby obejrzeć.","Наші роботи з TikTok. Натисніть, щоб подивитися.","Наши работы из TikTok. Нажмите, чтобы посмотреть.","Our projects from TikTok. Tap to watch."],"v1":["Łazienka, rynek wtórny, od zera","Ванна, вторинка, з нуля","Ванная, вторичка, с нуля","Bathroom, old building, from scratch"],"v2":["Łazienka pod klucz","Ванна під ключ","Ванная под ключ","Turn-key bathroom"],"v3":["Mieszkanie od dewelopera","Квартира від забудовника","Квартира от застройщика","New-build apartment"],"v4":["Projekt i wykończenie mieszkania","Проєкт і оздоблення квартири","Проект и отделка квартиры","Apartment design and finishing"],"play":["Obejrzyj","Дивитися","Смотреть","Watch"],"more":["Więcej realizacji na TikToku","Більше робіт у TikTok","Больше работ в TikTok","More projects on TikTok"],"lang_h":["Mówimy po polsku, ukraińsku i rosyjsku","Говоримо польською, українською й російською","Говорим на польском, украинском и русском","We speak Polish, Ukrainian and Russian"],"lang_p":["Rozmawiasz z nami w swoim języku, a umowę i rachunki dostajesz po polsku.","Спілкуєтеся з нами своєю мовою, а договір і рахунки отримуєте польською.","Общаетесь с нами на своём языке, а договор и счета получаете на польском.","Talk to us in your language, while contracts and invoices come in Polish."],"cta_h":["Wyślij zdjęcia, policzymy remont","Надішліть фото, порахуємо ремонт","Пришлите фото, посчитаем ремонт","Send photos, we will price it"],"cta_p":["Napisz na WhatsApp, co chcesz zrobić i ile ma metrów. Oddzwonimy i umówimy oględziny.","Напишіть у WhatsApp, що хочете зробити і скільки метрів. Передзвонимо й домовимося про огляд.","Напишите в WhatsApp, что хотите сделать и сколько метров. Перезвоним и договоримся об осмотре.","Tell us on WhatsApp what you want done and the floor area. We will call back and book a visit."],"area":["Warszawa i okolice, całe Mazowsze","Варшава й околиці, уся Мазовія","Варшава и окрестности, вся Мазовия","Warsaw and the whole Masovia region"],"addr":["Biuro: ul. Elektoralna 12a, Warszawa","Офіс: вул. Електоральна 12a, Варшава","Офис: ул. Электоральна 12a, Варшава","Office: Elektoralna 12a, Warsaw"],"google":["5.0 w Google","5.0 у Google","5.0 в Google","5.0 on Google"],"wamsg":["Dzień dobry, chcę wycenić remont.","Добрий день, хочу порахувати ремонт.","Добрый день, хочу посчитать ремонт.","Hello, I would like a renovation quote."],"demo":["Wersja demonstracyjna strony","Демоверсія сайту","Демоверсия сайта","Demo version of the website"]};
+    const T = {"title":["Prof&Work: remonty pod klucz w Warszawie","Prof&Work: ремонт під ключ у Варшаві","Prof&Work: ремонт под ключ в Варшаве","Prof&Work: turn-key renovation in Warsaw"],"nav_srv":["Usługi","Послуги","Услуги","Services"],"nav_work":["Realizacje","Роботи","Работы","Projects"],"nav_contact":["Kontakt","Контакт","Контакт","Contact"],"h1a":["Remonty pod klucz","Ремонт під ключ","Ремонт под ключ","Turn-key renovation"],"h1b":["w Warszawie","у Варшаві","в Варшаве","in Warsaw"],"lead":["Łazienki, kuchnie i całe mieszkania od stanu deweloperskiego. Jedna ekipa, materiały i nadzór po naszej stronie.","Ванні, кухні й цілі квартири від стану забудовника. Одна бригада, матеріали й нагляд беремо на себе.","Ванные, кухни и целые квартиры от состояния застройщика. Одна бригада, материалы и надзор берём на себя.","Bathrooms, kitchens and whole apartments from developer state. One crew, we handle materials and supervision."],"wa":["Napisz na WhatsApp","Написати у WhatsApp","Написать в WhatsApp","WhatsApp us"],"call":["Zadzwoń","Подзвонити","Позвонить","Call"],"f1":["Wycena na miejscu gratis","Безкоштовна оцінка на місці","Бесплатная оценка на месте","Free on-site estimate"],"f2":["Cena bez ukrytych kosztów","Ціна без прихованих витрат","Цена без скрытых расходов","No hidden costs"],"f3":["Gwarancja na prace","Гарантія на роботи","Гарантия на работы","Warranty on work"],"f4":["Codziennie 8-21","Щодня 8-21","Ежедневно 8-21","Daily 8-21"],"srv_h":["Co robimy","Що робимо","Что делаем","What we do"],"srv_sub":["Nie musisz szukać osobno hydraulika, elektryka i glazurnika.","Не треба шукати окремо сантехніка, електрика й плиточника.","Не нужно искать отдельно сантехника, электрика и плиточника.","No need to hire a plumber, electrician and tiler separately."],"s1h":["Łazienki pod klucz","Ванні під ключ","Ванные под ключ","Turn-key bathrooms"],"s1p":["Odpływ z płytek, formaty 60x60 i 120x60, stelaże, hydroizolacja","Трап з плитки, формати 60x60 і 120x60, інсталяції, гідроізоляція","Трап из плитки, форматы 60x60 и 120x60, инсталляции, гидроизоляция","Tiled drains, 60x60 and 120x60 tiles, wall frames, waterproofing"],"s2h":["Mieszkania od dewelopera","Квартири від забудовника","Квартиры от застройщика","New-build apartments"],"s2p":["Projekt, zakup materiałów, wszystkie prace i nadzór","Проєкт, закупівля матеріалів, усі роботи й нагляд","Проект, закупка материалов, все работы и надзор","Design, materials, all works and supervision"],"s3h":["Kuchnie i korytarze","Кухні й коридори","Кухни и коридоры","Kitchens and hallways"],"s3p":["Płytki, podłogi, gładzie, światło i gniazda","Плитка, підлога, шпаклівка, світло й розетки","Плитка, полы, шпаклёвка, свет и розетки","Tiles, floors, smooth walls, lights and sockets"],"s4h":["Podłogi i ściany","Підлога й стіни","Полы и стены","Floors and walls"],"s4p":["Parkiet, panele, gładzie, malowanie, płyty G-K","Паркет, ламінат, шпаклівка, фарбування, гіпсокартон","Паркет, ламинат, шпаклёвка, покраска, гипсокартон","Parquet, laminate, plastering, painting, drywall"],"s5h":["Elektryka i hydraulika","Електрика й сантехніка","Электрика и сантехника","Electrics and plumbing"],"s5p":["Nowe punkty, rozdzielnice, woda, kanalizacja, biały montaż","Нові точки, щитки, вода, каналізація, монтаж сантехніки","Новые точки, щитки, вода, канализация, монтаж сантехники","New outlets, fuse boxes, water, drains, fixtures"],"s6h":["Klatki schodowe","Сходові клітки","Лестничные клетки","Staircases"],"s6p":["Dla wspólnot: płytki, malowanie, drzwi, balustrady","Для спільнот: плитка, фарбування, двері, поручні","Для сообществ: плитка, покраска, двери, перила","For housing associations: tiles, painting, doors, railings"],"how_h":["Jak pracujemy","Як працюємо","Как работаем","How we work"],"p1h":["Zdjęcia","Фото","Фото","Photos"],"p1p":["Wysyłasz zdjęcia i metraż na WhatsApp","Надсилаєте фото й метраж у WhatsApp","Присылаете фото и метраж в WhatsApp","Send photos and floor area on WhatsApp"],"p2h":["Wycena","Кошторис","Смета","Estimate"],"p2p":["Przyjeżdżamy i liczymy na miejscu, bez opłat","Приїжджаємо й рахуємо на місці, безкоштовно","Приезжаем и считаем на месте, бесплатно","We visit and price it on site, for free"],"p3h":["Prace","Роботи","Работы","Works"],"p3p":["Jedna ekipa, postęp widzisz na zdjęciach","Одна бригада, прогрес бачите на фото","Одна бригада, прогресс видите на фото","One crew, you see progress in photos"],"p4h":["Odbiór","Здача","Сдача","Handover"],"p4p":["Sprawdzamy razem każdy detal i dajemy gwarancję","Разом перевіряємо кожну деталь і даємо гарантію","Вместе проверяем каждую деталь и даём гарантию","We check every detail together, with warranty"],"work_h":["Przed i po","До і після","До и после","Before and after"],"work_sub":["Nasze realizacje na TikToku","Наші роботи в TikTok","Наши работы в TikTok","Our projects on TikTok"],"v1":["Łazienka od zera","Ванна з нуля","Ванная с нуля","Bathroom from scratch"],"v2":["Łazienka pod klucz","Ванна під ключ","Ванная под ключ","Turn-key bathroom"],"v3":["Mieszkanie od dewelopera","Квартира від забудовника","Квартира от застройщика","New-build apartment"],"v4":["Projekt i wykończenie","Проєкт і оздоблення","Проект и отделка","Design and finishing"],"more":["Wszystkie realizacje","Усі роботи","Все работы","All projects"],"cta_h":["Wyślij zdjęcia, policzymy remont","Надішліть фото, порахуємо ремонт","Пришлите фото, посчитаем ремонт","Send photos, we will price it"],"cta_p":["Napisz, co chcesz zrobić i ile ma metrów. Oddzwonimy i umówimy oględziny. Mówimy po polsku, ukraińsku i rosyjsku.","Напишіть, що хочете зробити і скільки метрів. Передзвонимо й домовимося про огляд. Говоримо польською, українською й російською.","Напишите, что хотите сделать и сколько метров. Перезвоним и договоримся об осмотре. Говорим на польском, украинском и русском.","Tell us what you want done and the floor area. We will call back and book a visit. We speak Polish, Ukrainian and Russian."],"area":["Warszawa i całe Mazowsze","Варшава й уся Мазовія","Варшава и вся Мазовия","Warsaw and Masovia"],"addr":["ul. Elektoralna 12a, Warszawa","вул. Електоральна 12a, Варшава","ул. Электоральна 12a, Варшава","Elektoralna 12a, Warsaw"],"hours":["Pn-Sb 8-21, Nd 9-21","Пн-Сб 8-21, Нд 9-21","Пн-Сб 8-21, Вс 9-21","Mon-Sat 8-21, Sun 9-21"],"google":["5.0 w Google","5.0 у Google","5.0 в Google","5.0 on Google"],"wamsg":["Dzień dobry, chcę wycenić remont.","Добрий день, хочу порахувати ремонт.","Добрый день, хочу посчитать ремонт.","Hello, I would like a renovation quote."],"demo":["Wersja demonstracyjna","Демоверсія","Демоверсия","Demo version"]};
     const codes = ['pl', 'uk', 'ru', 'en'];
-    const nodes = [...document.querySelectorAll('[data-t]')];
+    const nodes = [...document.querySelectorAll('[data-t]')].filter(n => !n.closest('h1'));
     const h1 = document.getElementById('h1');
+    const spans = h1.querySelectorAll('span');
     let cur = 1;
-    try { const s = localStorage.getItem('pw-lang'); if (s !== null) cur = +s; } catch (e) {}
+    let lastW = 0;
+    try { const s = localStorage.getItem('pw-lang'); if (s !== null && T.h1a[+s]) cur = +s; } catch (e) {}
 
     function fit() {
       const w = h1.clientWidth;
-      const spans = h1.querySelectorAll('span');
       let best = 0;
+      let mine = 40;
       h1.style.minHeight = '';
       for (let i = 0; i < 4; i++) {
         spans[0].textContent = T.h1a[i];
         spans[1].textContent = T.h1b[i];
         h1.style.fontSize = '100px';
         const m = Math.max(spans[0].offsetWidth, spans[1].offsetWidth);
-        const size = Math.min(140, Math.floor(100 * w / m * 0.995));
-        if (i === cur) h1.dataset.size = size;
+        const size = Math.min(120, Math.floor(100 * w / m * 0.99));
+        if (i === cur) mine = size;
         h1.style.fontSize = size + 'px';
         best = Math.max(best, h1.offsetHeight);
       }
       spans[0].textContent = T.h1a[cur];
       spans[1].textContent = T.h1b[cur];
-      h1.style.fontSize = h1.dataset.size + 'px';
+      h1.style.fontSize = mine + 'px';
       h1.style.minHeight = best + 'px';
     }
 
     function lock() {
-      nodes.forEach(n => { if (!n.closest('h1')) n.style.minHeight = ''; });
+      const blocks = nodes.filter(n => getComputedStyle(n).display !== 'inline');
+      blocks.forEach(n => { n.style.minHeight = ''; });
       const max = new Map();
       for (let i = 0; i < 4; i++) {
-        nodes.forEach(n => { if (!n.closest('h1')) n.textContent = T[n.dataset.t][i]; });
-        nodes.forEach(n => {
-          if (n.closest('h1') || getComputedStyle(n).display === 'inline') return;
-          max.set(n, Math.max(max.get(n) || 0, n.offsetHeight));
-        });
+        nodes.forEach(n => { n.textContent = T[n.dataset.t][i]; });
+        blocks.forEach(n => max.set(n, Math.max(max.get(n) || 0, n.getBoundingClientRect().height)));
       }
-      nodes.forEach(n => {
-        if (n.closest('h1')) return;
-        n.textContent = T[n.dataset.t][cur];
-        if (max.has(n)) n.style.minHeight = max.get(n) + 'px';
-      });
+      nodes.forEach(n => { n.textContent = T[n.dataset.t][cur]; });
+      blocks.forEach(n => { n.style.minHeight = max.get(n) + 'px'; });
     }
 
     function apply() {
+      lastW = window.innerWidth;
       document.documentElement.lang = codes[cur];
       document.title = T.title[cur];
       document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === cur));
       const wa = 'https://wa.me/48788607721?text=' + encodeURIComponent(T.wamsg[cur]);
-      document.querySelectorAll('.js-wa').forEach(a => a.href = wa);
+      document.querySelectorAll('.js-wa').forEach(a => { a.href = wa; });
       lock();
       fit();
     }
@@ -498,14 +318,14 @@
       apply();
     }));
 
-    const scene = document.getElementById('scene');
-    const slide = document.getElementById('slide');
-    slide.addEventListener('input', () => scene.style.setProperty('--x', slide.value + '%'));
-
     let rt;
-    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(apply, 120); });
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(apply);
+    addEventListener('resize', () => {
+      if (window.innerWidth === lastW) return;
+      clearTimeout(rt);
+      rt = setTimeout(apply, 150);
+    });
     apply();
+    if (document.fonts) document.fonts.ready.then(apply);
   </script>
 </body>
 </html>
